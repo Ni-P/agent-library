@@ -1,0 +1,49 @@
+{
+  "engineering": {
+    "template": "root",
+    "skills": [
+      "feature-planning",
+      "regression-fix",
+      "diff-review"
+    ]
+  },
+  "react-ts": {
+    "template": "web",
+    "skills": [
+      "ui-journey",
+      "test-generation",
+      "regression-fix"
+    ]
+  },
+  "python-api": {
+    "template": "api",
+    "skills": [
+      "api-contract-change",
+      "test-generation",
+      "regression-fix"
+    ]
+  },
+  "postgres": {
+    "template": "database",
+    "skills": [
+      "postgres-migration",
+      "diff-review"
+    ]
+  },
+  "maintenance": {
+    "template": "root",
+    "skills": [
+      "dependency-upgrade",
+      "safe-refactoring",
+      "documentation-sync"
+    ]
+  },
+  "design": {
+    "template": "root",
+    "skills": [
+      "architecture-review",
+      "evidence-brief",
+      "feature-planning"
+    ]
+  }
+}

@@ -1,0 +1,89 @@
+import contextlib
+import io
+from pathlib import Path
+import tempfile
+import unittest
+import shutil
+import subprocess
+import sys
+import library as lib
+
+
+class Checks(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.base = self.root / '.agents/skills'
+        with contextlib.ExitStack() as stack:
+            self.out = stack.enter_context(contextlib.redirect_stdout(io.StringIO()))
+            self.addCleanup(stack.pop_all().close)
+
+    def test_preview(self):
+        lib.install(self.root, ['diff-review'])
+        self.assertFalse(self.base.exists())
+        self.assertIn('Would install', self.out.getvalue())
+
+    def test_profiles(self):
+        skills, profiles = lib.catalog()
+        seen = set()
+        for key, entry in profiles.items():
+            dest = self.root / key
+            dest.mkdir()
+            (dest/'AGENTS.md').write_text('keep')
+            subprocess.run([sys.executable, lib.ROOT/'library.py', 'install', dest,
+                            '--profile', key, '--apply'], check=True, capture_output=True)
+            actual = {p.name for p in (dest/'.agents/skills').iterdir()}
+            self.assertEqual(actual, set(entry['skills']))
+            self.assertEqual((dest/'AGENTS.md').read_text(), 'keep')
+            seen.update(actual)
+        self.assertEqual(seen, set(skills))
+
+    def test_repeat(self):
+        lib.install(self.root, ['diff-review']*2, True)
+        lib.install(self.root, ['diff-review'], True)
+        self.assertIn('Unchanged', self.out.getvalue())
+
+    def test_conflict_before_writes(self):
+        dest = self.base/'ui-journey'
+        dest.mkdir(parents=True)
+        (dest/'SKILL.md').write_text('custom')
+        with self.assertRaises(ValueError):
+            lib.install(self.root, ['diff-review','ui-journey'], True)
+        self.assertFalse((self.base/'diff-review').exists())
+        self.assertEqual((dest/'SKILL.md').read_text(), 'custom')
+
+    def test_unknown(self):
+        with self.assertRaises(ValueError):
+            lib.install(self.root, ['../test'], True)
+
+    def test_link(self):
+        (self.root/'.agents').symlink_to(self.root, target_is_directory=True)
+        with self.assertRaises(ValueError):
+            lib.install(self.root, ['diff-review'], True)
+
+    def test_catalog_mutations(self):
+        for name in ['profiles.json','evaluation.md']:
+            shutil.copy(lib.ROOT/name, self.root/name)
+        for folder in ['templates','skills']:
+            shutil.copytree(lib.ROOT/folder, self.root/folder)
+        for path, old in [('profiles.json','diff-review'),('evaluation.md','ui-journey'),
+                          ('skills/regression-fix/SKILL.md','regression-fix')]:
+            with self.subTest(path=path):
+                file = self.root/path
+                content = file.read_text()
+                file.write_text(content.replace(old,'missing'))
+                with self.assertRaises(ValueError):
+                    lib.catalog(self.root)
+                file.write_text(content)
+
+    def test_oracle(self):
+        fixture = lib.ROOT/'evaluations/quantity/quantity.py'
+        dest = self.root/'quantity.py'
+        for code, expected in [(fixture.read_text(),1),
+                               (fixture.read_text().replace('value or', 'value if value is not None else'),0)]:
+            dest.write_text(code)
+            result = subprocess.run([sys.executable,lib.ROOT/'evaluations/check_quantity.py',self.root],
+                                    capture_output=True, text=True)
+            self.assertEqual(result.returncode, expected)
+            self.assertIn('FAIL' if expected else 'PASS',result.stderr if expected else result.stdout)
