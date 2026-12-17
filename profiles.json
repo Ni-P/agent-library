@@ -170,5 +170,166 @@
       "nodejs-architecture",
       "nodejs-code-review"
     ]
+  },
+  "vue": {
+    "template": "vue",
+    "skills": [
+      "vue-development",
+      "vue-components",
+      "vue-reactivity",
+      "vue-testing"
+    ]
+  },
+  "vue-ts": {
+    "template": "vue",
+    "skills": [
+      "vue-typescript",
+      "vue-components",
+      "vue-composables"
+    ]
+  },
+  "vue-ui": {
+    "template": "vue",
+    "skills": [
+      "vue-components",
+      "vue-forms",
+      "vue-accessibility",
+      "vue-transitions"
+    ]
+  },
+  "vue-state": {
+    "template": "vue",
+    "skills": [
+      "vue-reactivity",
+      "vue-composables",
+      "vue-state-management"
+    ]
+  },
+  "vue-performance": {
+    "template": "vue",
+    "skills": [
+      "vue-performance",
+      "vue-reactivity"
+    ]
+  },
+  "vue-review": {
+    "template": "vue",
+    "skills": [
+      "vue-code-review",
+      "vue-security",
+      "vue-accessibility"
+    ]
+  },
+  "vue-full": {
+    "template": "vue",
+    "skills": [
+      "vue-development",
+      "vue-components",
+      "vue-composition-api",
+      "vue-reactivity",
+      "vue-composables",
+      "vue-typescript",
+      "vue-state-management",
+      "vue-forms",
+      "vue-performance",
+      "vue-testing",
+      "vue-accessibility",
+      "vue-code-review"
+    ]
+  },
+  "nuxt": {
+    "template": "nuxt",
+    "skills": [
+      "nuxt-development",
+      "nuxt-routing",
+      "nuxt-data-fetching",
+      "nuxt-ssr"
+    ]
+  },
+  "nuxt-fullstack": {
+    "template": "nuxt",
+    "skills": [
+      "nuxt-server",
+      "nuxt-middleware",
+      "nuxt-security",
+      "nuxt-data-fetching"
+    ]
+  },
+  "nuxt-seo": {
+    "template": "nuxt",
+    "skills": [
+      "nuxt-seo",
+      "nuxt-ssr",
+      "nuxt-performance"
+    ]
+  },
+  "nuxt-frontend": {
+    "template": "nuxt",
+    "skills": [
+      "nuxt-development",
+      "vue-components",
+      "vue-reactivity",
+      "vue-accessibility"
+    ]
+  },
+  "nuxt-performance": {
+    "template": "nuxt",
+    "skills": [
+      "nuxt-ssr",
+      "nuxt-data-fetching",
+      "nuxt-performance"
+    ]
+  },
+  "nuxt-review": {
+    "template": "nuxt",
+    "skills": [
+      "nuxt-code-review",
+      "nuxt-security",
+      "nuxt-ssr"
+    ]
+  },
+  "nuxt-full": {
+    "template": "nuxt",
+    "skills": [
+      "nuxt-development",
+      "nuxt-routing",
+      "nuxt-data-fetching",
+      "nuxt-ssr",
+      "nuxt-server",
+      "nuxt-state-management",
+      "nuxt-middleware",
+      "nuxt-seo",
+      "nuxt-performance",
+      "nuxt-security",
+      "nuxt-testing",
+      "nuxt-code-review"
+    ]
+  },
+  "laravel-vue": {
+    "template": "laravel",
+    "skills": [
+      "laravel-development",
+      "laravel-inertia",
+      "vue-inertia",
+      "vue-components",
+      "vue-forms"
+    ]
+  },
+  "nuxt-nodejs": {
+    "template": "nuxt",
+    "skills": [
+      "nuxt-server",
+      "nuxt-nitro",
+      "nodejs-async",
+      "nodejs-deployment"
+    ]
+  },
+  "nuxt-cloudflare": {
+    "template": "nuxt",
+    "skills": [
+      "nuxt-deployment",
+      "nuxt-nitro",
+      "nuxt-cloudflare"
+    ]
   }
 }

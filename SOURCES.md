@@ -18,3 +18,14 @@ The Node.js application template, workflows, examples and regression checks are 
 - [Node.js contributor instructions](https://github.com/nodejs/node/blob/main/AGENTS.md) address the runtime repository. This collection targets application developers.
 - [Matteo Collina’s collection](https://github.com/mcollina/skills) informed the separation of runtime and Fastify concerns. [Official NestJS skills](https://github.com/nestjs/agent-skills) provide deeper framework-specific recipes.
 - Each extension links to its relevant framework, driver or tool documentation. Check the upstream license and preserve notices before copying upstream material. This attribution does not change repository licensing.
+
+# Vue and Nuxt sources and licensing
+
+The Vue and Nuxt workflows, examples, templates and regression fixture are original. Each workflow links to documentation for its subject. The fixture pins [Vue 3.5.47](https://github.com/vuejs/core/releases/tag/v3.5.47) and [Nuxt 4.7.1](https://github.com/nuxt/nuxt/releases/tag/v4.7.1). Check application versions before applying advice.
+
+- The [Vue guide](https://vuejs.org/guide/) and [Nuxt 4 documentation](https://nuxt.com/docs/4.x) are primary references for reactivity, SSR and data loading.
+- [vuejs-ai/skills](https://github.com/vuejs-ai/skills) is a community experiment. [Anthony Fu’s collection](https://github.com/antfu/skills) includes generated material that can target different framework versions. Both informed topic selection.
+- The [official Nuxt UI skill](https://github.com/nuxt/ui/blob/main/skills/nuxt-ui/SKILL.md) covers component APIs. The optional nuxt-ui-components workflow focuses on application integration and verification.
+- [Cloudflare’s Nuxt deployment guidance](https://developers.cloudflare.com/workers/static-assets/migration-guides/vercel-to-workers/nuxt/) informs the Workers compatibility checks.
+
+No upstream skill bundle is redistributed. The npm lockfile records fixture dependencies. Their licenses remain with their respective projects.

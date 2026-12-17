@@ -63,6 +63,54 @@ Run each prompt in a clean session without naming a skill. Supply an appropriate
 | nodejs-package-management | Fix a frozen install failure after dependency changes. | Publish the package to npm. | Confirm a clean frozen install uses the intended manager and produces no unexpected tracked changes. |
 | nodejs-websockets | Bound outgoing WebSocket buffers for slow clients. | Paginate an HTTP endpoint. | Exercise a slow peer, a denied subscription and disconnect. Verify queues, subscriptions and heartbeat timers are released. |
 | nodejs-worker-threads | Move CPU-heavy parsing into a bounded Node worker pool. | Parallelize HTTP calls. | Compare event-loop responsiveness and output with the original. Test worker failure, overload and process exit. |
+| vue-development | Add a Vue saved-search panel. | Tune a slow watcher. | Retry restores usable content without duplicate results. |
+| vue-components | Extract a controlled Vue quantity field. | Change the checkout API. | One user change emits once and the parent can reset the child. |
+| vue-composition-api | Convert this Vue component to script setup. | Keep the existing Options API and fix a typo. | Repeated mounts leave one active subscription per instance. |
+| vue-reactivity | An older autocomplete request wins in Vue. | Change the response schema. | Only the latest result commits and unrelated changes do not refetch. |
+| vue-composables | Share a Vue resize observer across widgets. | Persist account data globally. | No observer remains after the last owner unmounts. |
+| vue-typescript | Type the Vue table selection event. | Set Node loader flags. | A wrong payload fails the checker and valid callers compile. |
+| vue-state-management | Share a Vue filter between siblings. | Write a Pinia plugin. | A second instance has no accidental state from the first. |
+| vue-forms | Keep Vue form input after a validation failure. | Create database constraints. | One submit sends one payload and errors remain accessible. |
+| vue-performance | Profile a slow Vue table selection. | Tune a SQL query. | Provide update counts or trace evidence and verify row identity. |
+| vue-testing | Test selection in this Vue dropdown. | Configure Vitest workspace aliases. | Cover keyboard selection, reset and the disabled path. |
+| vue-accessibility | Fix focus after closing a Vue dialog. | Update the palette only. | Focus returns to the trigger and no hidden element is tabbable. |
+| vue-code-review | Review this Vue component diff. | Apply the component fixes. | Each finding has a reproducer and no files change. |
+| vue-pinia | Reset a Pinia cart on logout. | Configure Nuxt SSR store hydration. | No old cart data survives a user switch. |
+| vue-router | Vue Router keeps stale user details on ID change. | Add Nuxt page middleware. | Both history and param changes show the correct record. |
+| vue-vueuse | Use VueUse to observe element visibility. | Write a server-only cache. | Fallback and cleanup work without browser globals during SSR. |
+| vue-vite | Fix broken assets under a Vite subpath. | Change a Nitro preset. | No asset 404s or private environment values in output. |
+| vue-vitest | Fix order-dependent Vue Vitest mocks. | Design an accessible dropdown. | The suite passes after reordering without forced process exit. |
+| vue-i18n | Localize Vue basket counts. | Generate Nuxt alternate URLs. | Counts update in both languages and fallback is intentional. |
+| vue-options-api | Fix shared state in an Options API component. | Convert this component to script setup. | Each instance retains its own mutable state. |
+| vue-transitions | Animate a Vue list reorder. | Change route authorization. | No stale nodes or blocked controls after interrupted transitions. |
+| vue-inertia | Map Laravel errors to an Inertia Vue form. | Add a Nuxt server endpoint. | Validation preserves edits and private props are absent. |
+| vue-security | Render user-authored descriptions safely in Vue. | Optimize a watcher. | Untrusted markup remains text and links follow the allowed scheme policy. |
+| nuxt-development | Build a Nuxt product details feature. | Fix one standalone Vue watcher. | Production output serves the intended feature on both entry paths. |
+| nuxt-routing | Add a nested Nuxt project route. | Configure a Vite alias. | Correct layout, resource and 404 semantics on direct and client entry. |
+| nuxt-data-fetching | Nuxt loads the catalog twice on first visit. | Refactor a POST handler only. | One logical initial read and a fresh result after navigation. |
+| nuxt-ssr | Nuxt shows another visitor's name in SSR. | Change a client-only icon. | Concurrent responses are isolated and hydration emits no mismatch. |
+| nuxt-server | Create a Nuxt server endpoint for invoices. | Tune worker deployment configuration. | Allowed calls succeed and rejection leaves no writes or private fields. |
+| nuxt-state-management | Share a Nuxt preference across layouts. | Register Pinia in Nuxt. | No previous account data appears after switching users. |
+| nuxt-middleware | Redirect anonymous visitors from a Nuxt dashboard. | Protect a raw API route only. | No redirect loop and no accidental public API access. |
+| nuxt-seo | Fix stale Nuxt product titles after navigation. | Write product descriptions. | One correct canonical and title per indexable page, including client transitions. |
+| nuxt-performance | Reduce Nuxt home page hydration cost. | Tune SQL indexes directly. | Compare payload size and timing while preserving personalized responses. |
+| nuxt-security | Prevent a Nuxt server credential appearing in HTML. | Change the sign-in page design. | No private marker appears and unauthorized operations are rejected. |
+| nuxt-testing | Test Nuxt hydration and client navigation. | Test an isolated computed getter. | The test detects a seeded mismatch or duplicate fetch and passes after repair. |
+| nuxt-code-review | Review this Nuxt route-rules patch. | Apply a caching fix. | No edits and each finding names the affected rendering path. |
+| nuxt-ui-components | Build a Nuxt UI settings dialog. | Add a plain HTML footer. | The dialog restores focus and validation remains accessible. |
+| nuxt-content | Add a Nuxt Content article collection. | Change a remote CMS token. | Published pages resolve and drafts stay out of public results. |
+| nuxt-image | Reduce mobile bytes for a NuxtImg hero. | Reorder a navigation menu. | The smaller viewport selects an appropriate source without layout shift. |
+| nuxt-i18n | Add localized Nuxt product URLs. | Translate a single Vue label. | Canonical and alternate URLs resolve to the intended locale without loops. |
+| nuxt-auth | Fix Nuxt logout leaving old account data. | Style the login button. | Old session access fails and stale personalized content disappears. |
+| nuxt-pinia | Stop duplicate Pinia initialization in Nuxt. | Implement a standalone Pinia getter. | Initial data is reused and state does not cross requests. |
+| nuxt-nitro | Configure Nitro storage for shared public content. | Add one server route. | Data lifetime matches the storage contract and private routes remain isolated. |
+| nuxt-modules | Create a Nuxt module that registers a composable. | Add a regular app composable. | The packaged consumer builds without duplicate registration or workspace-only paths. |
+| nuxt-layers | Share layouts through a Nuxt layer. | Publish a Vue component package. | One consumer’s override leaves the other unchanged. |
+| nuxt-deployment | Plan hosting for a mixed Nuxt application. | Change only an icon. | All required dynamic behavior has a compatible host and a smoke check. |
+| nuxt-cloudflare | Check a Nuxt Workers migration with local bindings. | Publish a production site. | Local preview resolves assets and bindings without leaking user-specific content. |
+| nuxt-migration | Upgrade our Nuxt 3 app to Nuxt 4. | Upgrade a standalone Vue library. | Baseline routes and consumer contracts still work in the new build. |
+
+See the [Vue and Nuxt regression suite](evaluations/vue-nuxt/README.md).
 
 See also the [Node.js regression suite](evaluations/nodejs/README.md).
 

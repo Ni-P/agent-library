@@ -1,6 +1,6 @@
-# Agent library · 0.3.0
+# Agent library · 0.4.0
 
-A collection of 59 independent skills and six editable project instruction templates. The installer uses Python 3.10+ and the standard library. Run commands from this directory. Keep the library outside the project you are configuring.
+A collection of 105 independent skills and eight editable project instruction templates. The installer uses Python 3.10+ and the standard library. Run commands from this directory. Keep the library outside the project you are configuring.
 
 ## First install
 
@@ -43,10 +43,105 @@ To select just one skill, use `python3 library.py install ../my-project --skill 
 | nodejs-backend | nodejs-architecture, nodejs-async, nodejs-api, nodejs-error-handling | [Node.js](templates/nodejs/AGENTS.md) |
 | nodejs-review | nodejs-code-review, nodejs-security, nodejs-performance | [Node.js](templates/nodejs/AGENTS.md) |
 | nodejs-full | All twelve core Node.js skills | [Node.js](templates/nodejs/AGENTS.md) |
+| vue | vue-development, vue-components, vue-reactivity, vue-testing | [Vue](templates/vue/AGENTS.md) |
+| vue-ts | vue-typescript, vue-components, vue-composables | [Vue](templates/vue/AGENTS.md) |
+| vue-ui | vue-components, vue-forms, vue-accessibility, vue-transitions | [Vue](templates/vue/AGENTS.md) |
+| vue-state | vue-reactivity, vue-composables, vue-state-management | [Vue](templates/vue/AGENTS.md) |
+| vue-performance | vue-performance, vue-reactivity | [Vue](templates/vue/AGENTS.md) |
+| vue-review | vue-code-review, vue-security, vue-accessibility | [Vue](templates/vue/AGENTS.md) |
+| vue-full | All twelve core Vue skills | [Vue](templates/vue/AGENTS.md) |
+| nuxt | nuxt-development, nuxt-routing, nuxt-data-fetching, nuxt-ssr | [Nuxt](templates/nuxt/AGENTS.md) |
+| nuxt-fullstack | nuxt-server, nuxt-middleware, nuxt-security, nuxt-data-fetching | [Nuxt](templates/nuxt/AGENTS.md) |
+| nuxt-seo | nuxt-seo, nuxt-ssr, nuxt-performance | [Nuxt](templates/nuxt/AGENTS.md) |
+| nuxt-frontend | nuxt-development, vue-components, vue-reactivity, vue-accessibility | [Nuxt](templates/nuxt/AGENTS.md) |
+| nuxt-performance | nuxt-ssr, nuxt-data-fetching, nuxt-performance | [Nuxt](templates/nuxt/AGENTS.md) |
+| nuxt-review | nuxt-code-review, nuxt-security, nuxt-ssr | [Nuxt](templates/nuxt/AGENTS.md) |
+| nuxt-full | All twelve core Nuxt skills | [Nuxt](templates/nuxt/AGENTS.md) |
+| laravel-vue | laravel-development, laravel-inertia, vue-inertia, vue-components, vue-forms | [Laravel](templates/laravel/AGENTS.md) |
+| nuxt-nodejs | nuxt-server, nuxt-nitro, nodejs-async, nodejs-deployment | [Nuxt](templates/nuxt/AGENTS.md) |
+| nuxt-cloudflare | nuxt-deployment, nuxt-nitro, nuxt-cloudflare | [Nuxt](templates/nuxt/AGENTS.md) |
 
 Profiles select general workflows relevant to each stack. Templates carry the local technology details. Merge useful lines into your project's AGENTS.md after replacing bracketed values with verified paths and commands. The installer leaves all AGENTS.md files untouched.
 
 Open a fresh session in the project and try a [selection test](evaluation.md). To explicitly invoke one skill in Codex, try “Use $diff-review to review this patch for regressions.” For updates, compare the installed directory against the new release and merge any changes in version control. To uninstall, remove only the installed folders you selected after checking for local edits.
+
+## Vue 3.5 and Nuxt 4
+
+Choose the [Vue template](templates/vue/AGENTS.md) for standalone components or the [Nuxt template](templates/nuxt/AGENTS.md) for a Nuxt application. Check the installed minor, rendering mode and deployment adapter first. Preview before applying.
+
+```sh
+python3 library.py install ../app --profile vue-ts --skill vue-pinia
+python3 library.py install ../app --profile nuxt --profile nuxt-frontend --skill nuxt-ui-components
+python3 library.py install ../app --profile nuxt --profile nuxt-frontend --skill nuxt-ui-components --apply
+```
+
+Each full profile includes its twelve core workflows. Optional extensions are selected by narrower profiles or individually. The nuxt-ui-components name leaves the official nuxt-ui skill available. Review existing skills for overlapping triggers.
+
+### Combined profiles
+
+- **laravel-vue** pairs server-side Inertia contracts with Vue form and component behavior. Start with the Laravel template and merge relevant Vue guidance under the frontend directory.
+- **nuxt-nodejs** combines Nitro server work with Node cancellation and process shutdown. Use the Nuxt template and add Node guidance where the application owns the server process.
+- **nuxt-cloudflare** combines Nuxt deployment, Nitro and local Workers or Pages verification. Keep the Nuxt template and check adapter support before assuming Node APIs.
+
+The [regression fixture](evaluations/vue-nuxt/README.md) uses real Vue SSR and a production Nuxt server with Chromium. The [sources](SOURCES.md) describe scope and attribution.
+
+### Vue core
+
+- [vue-development](skills/vue-development/SKILL.md) · Build a Vue feature
+- [vue-components](skills/vue-components/SKILL.md) · Design component contracts
+- [vue-composition-api](skills/vue-composition-api/SKILL.md) · Manage setup and lifecycle
+- [vue-reactivity](skills/vue-reactivity/SKILL.md) · Diagnose reactive updates
+- [vue-composables](skills/vue-composables/SKILL.md) · Extract a reusable composable
+- [vue-typescript](skills/vue-typescript/SKILL.md) · Type a Vue component boundary
+- [vue-state-management](skills/vue-state-management/SKILL.md) · Choose Vue state ownership
+- [vue-forms](skills/vue-forms/SKILL.md) · Validate and submit Vue forms
+- [vue-performance](skills/vue-performance/SKILL.md) · Profile Vue rendering
+- [vue-testing](skills/vue-testing/SKILL.md) · Test Vue component behavior
+- [vue-accessibility](skills/vue-accessibility/SKILL.md) · Verify accessible Vue interactions
+- [vue-code-review](skills/vue-code-review/SKILL.md) · Review a Vue diff
+
+### Vue extensions
+
+- [vue-pinia](skills/vue-pinia/SKILL.md) · Build Pinia stores
+- [vue-router](skills/vue-router/SKILL.md) · Handle Vue Router navigation
+- [vue-vueuse](skills/vue-vueuse/SKILL.md) · Integrate VueUse utilities
+- [vue-vite](skills/vue-vite/SKILL.md) · Configure a Vue Vite build
+- [vue-vitest](skills/vue-vitest/SKILL.md) · Configure Vitest for Vue
+- [vue-i18n](skills/vue-i18n/SKILL.md) · Localize Vue components
+- [vue-options-api](skills/vue-options-api/SKILL.md) · Maintain Options API components
+- [vue-transitions](skills/vue-transitions/SKILL.md) · Coordinate Vue transitions
+- [vue-inertia](skills/vue-inertia/SKILL.md) · Connect Laravel and Vue through Inertia
+- [vue-security](skills/vue-security/SKILL.md) · Review Vue rendering safety
+
+### Nuxt core
+
+- [nuxt-development](skills/nuxt-development/SKILL.md) · Build a Nuxt application feature
+- [nuxt-routing](skills/nuxt-routing/SKILL.md) · Implement file-based routes
+- [nuxt-data-fetching](skills/nuxt-data-fetching/SKILL.md) · Reuse SSR payload data
+- [nuxt-ssr](skills/nuxt-ssr/SKILL.md) · Resolve hydration mismatches
+- [nuxt-server](skills/nuxt-server/SKILL.md) · Implement Nitro request handlers
+- [nuxt-state-management](skills/nuxt-state-management/SKILL.md) · Scope serialized Nuxt state
+- [nuxt-middleware](skills/nuxt-middleware/SKILL.md) · Control navigation with Nuxt middleware
+- [nuxt-seo](skills/nuxt-seo/SKILL.md) · Verify server-rendered metadata
+- [nuxt-performance](skills/nuxt-performance/SKILL.md) · Measure Nuxt delivery costs
+- [nuxt-security](skills/nuxt-security/SKILL.md) · Audit Nuxt server boundaries
+- [nuxt-testing](skills/nuxt-testing/SKILL.md) · Test a Nuxt application
+- [nuxt-code-review](skills/nuxt-code-review/SKILL.md) · Review Nuxt changes
+
+### Nuxt extensions
+
+- [nuxt-ui-components](skills/nuxt-ui-components/SKILL.md) · Integrate Nuxt UI components
+- [nuxt-content](skills/nuxt-content/SKILL.md) · Query Nuxt Content collections
+- [nuxt-image](skills/nuxt-image/SKILL.md) · Optimize Nuxt images
+- [nuxt-i18n](skills/nuxt-i18n/SKILL.md) · Verify localized Nuxt routes
+- [nuxt-auth](skills/nuxt-auth/SKILL.md) · Maintain Nuxt session flows
+- [nuxt-pinia](skills/nuxt-pinia/SKILL.md) · Hydrate Pinia in Nuxt
+- [nuxt-nitro](skills/nuxt-nitro/SKILL.md) · Configure Nitro runtime behavior
+- [nuxt-modules](skills/nuxt-modules/SKILL.md) · Build a reusable Nuxt module
+- [nuxt-layers](skills/nuxt-layers/SKILL.md) · Compose Nuxt layers
+- [nuxt-deployment](skills/nuxt-deployment/SKILL.md) · Prepare a Nuxt deployment
+- [nuxt-cloudflare](skills/nuxt-cloudflare/SKILL.md) · Run Nuxt on Cloudflare
+- [nuxt-migration](skills/nuxt-migration/SKILL.md) · Upgrade a Nuxt application
 
 ## Node.js 22, 24 and 26
 

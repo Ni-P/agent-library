@@ -66,6 +66,44 @@ class Checks(unittest.TestCase):
         with self.assertRaises(ValueError):
             lib.install(self.root, ['laravel-api'], True, 'boost')
 
+    def test_vue_nuxt_profiles(self):
+        skills, profiles = lib.catalog()
+        for prefix, total in [('vue', 22), ('nuxt', 24)]:
+            group = {name for name in skills if name.startswith(prefix + '-')}
+            self.assertEqual(len(group), total)
+            core = set(profiles[prefix + '-full']['skills'])
+            self.assertEqual(len(core), 12)
+            self.assertTrue(core <= group)
+            self.assertIn(prefix + '-development', core)
+            self.assertIn(prefix + '-testing', core)
+            for name, entry in profiles.items():
+                if name == prefix or name.startswith(prefix + '-'):
+                    self.assertEqual(entry['template'], prefix)
+
+    def test_combined_profiles(self):
+        _, profiles = lib.catalog()
+        for name, required in {
+            'laravel-vue': {'laravel-inertia', 'vue-inertia', 'vue-components'},
+            'nuxt-nodejs': {'nuxt-nitro', 'nodejs-deployment', 'nuxt-server'},
+            'nuxt-cloudflare': {'nuxt-cloudflare', 'nuxt-nitro', 'nuxt-deployment'},
+            'nuxt-frontend': {'nuxt-development', 'vue-components'},
+        }.items():
+            self.assertTrue(required <= set(profiles[name]['skills']))
+        self.assertEqual(profiles['laravel-vue']['template'], 'laravel')
+        subprocess.run([sys.executable, lib.ROOT/'library.py', 'install', self.root,
+                        '--profile', 'nuxt', '--profile', 'nuxt-frontend',
+                        '--skill', 'nuxt-ui-components', '--apply'], check=True, capture_output=True)
+        self.assertFalse((self.base/'nuxt-ui').exists())
+        self.assertTrue((self.base/'nuxt-ui-components/SKILL.md').is_file())
+        self.assertTrue((self.base/'vue-components/SKILL.md').is_file())
+
+    def test_shared_isolation_guide(self):
+        names = ['vue-state-management', 'nuxt-ssr', 'nuxt-state-management']
+        lib.install(self.root, names, True)
+        copies = [(self.base/name/'references/isolation.md').read_bytes() for name in names]
+        self.assertTrue(copies[0])
+        self.assertEqual(len(set(copies)), 1)
+
     def test_node_profiles(self):
         skills, profiles = lib.catalog()
         core = set(profiles['nodejs-full']['skills'])
@@ -93,7 +131,7 @@ class Checks(unittest.TestCase):
         self.assertEqual(len(core), 10)
         self.assertEqual(sum(name.startswith('laravel-') for name in skills), 20)
         for key, entry in profiles.items():
-            if key.startswith('laravel'):
+            if key.startswith('laravel') and key != 'laravel-vue':
                 self.assertLessEqual(set(entry['skills']), core)
                 self.assertEqual(entry['template'], 'laravel')
 
