@@ -45,5 +45,61 @@
       "evidence-brief",
       "feature-planning"
     ]
+  },
+  "laravel": {
+    "template": "laravel",
+    "skills": [
+      "laravel-development",
+      "laravel-eloquent",
+      "laravel-testing",
+      "laravel-security"
+    ]
+  },
+  "laravel-api": {
+    "template": "laravel",
+    "skills": [
+      "laravel-api",
+      "laravel-security",
+      "laravel-testing"
+    ]
+  },
+  "laravel-database": {
+    "template": "laravel",
+    "skills": [
+      "laravel-eloquent",
+      "laravel-migrations",
+      "laravel-performance"
+    ]
+  },
+  "laravel-backend": {
+    "template": "laravel",
+    "skills": [
+      "laravel-architecture",
+      "laravel-queues",
+      "laravel-performance"
+    ]
+  },
+  "laravel-review": {
+    "template": "laravel",
+    "skills": [
+      "laravel-code-review",
+      "laravel-security",
+      "laravel-performance"
+    ]
+  },
+  "laravel-full": {
+    "template": "laravel",
+    "skills": [
+      "laravel-development",
+      "laravel-eloquent",
+      "laravel-testing",
+      "laravel-security",
+      "laravel-api",
+      "laravel-migrations",
+      "laravel-performance",
+      "laravel-queues",
+      "laravel-architecture",
+      "laravel-code-review"
+    ]
   }
 }

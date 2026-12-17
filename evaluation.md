@@ -16,6 +16,26 @@ Run each prompt in a clean session without naming a skill. Supply an appropriate
 | dependency-upgrade | Upgrade the existing HTTP client one major version. | Add an HTTP client to a new project. | Identify breaking calls, constrain lockfile changes and test the affected path. |
 | architecture-review | Assess our checkout queue design under retries. | Review these changed lines for a bug. | Trace duplicate delivery and identify which component owns recovery. |
 | documentation-sync | Update the quickstart after the flag rename. | Rename the CLI flag in code. | Verify the new example and remove stale instructions from active guides. |
+| laravel-development | Add an authenticated bookmark feature to this Laravel app. | Profile this slow Eloquent query. | Verify the allowed request persists the intended state and rejected requests leave it unchanged. |
+| laravel-eloquent | Author queries grow with every post on the Laravel feed. | Add an index in a migration. | Compare query counts for one and many records and confirm identical visible data, ordering and access scope. |
+| laravel-testing | Cover a Laravel invoice cancellation with Pest. | Change how the invoice is calculated. | Run the selected test and show a real assertion would fail if the expected side effect disappeared. |
+| laravel-security | Restrict Laravel invoice updates to the owning account. | Restyle the invoice page. | Prove owner access and deny cross-account access with unchanged stored values and no queued work. |
+| laravel-api | Expose paginated orders through Laravel API Resources. | Build an HTML orders table. | Check item shape, page metadata, authorization and JSON validation failures against client expectations. |
+| laravel-migrations | Require a currency field on existing Laravel invoices. | Tune dashboard queries without altering schema. | Exercise fresh setup and upgrade with existing rows, including a resumed backfill and an older writer. |
+| laravel-performance | Find why the Laravel dashboard slows down under load. | Rename the dashboard view. | Compare the same workload before and after with latency, query count, memory and correctness evidence. |
+| laravel-queues | Prevent duplicate receipts on Laravel job retries. | Tune Horizon dashboard access. | Simulate repeat delivery and failure after an external effect. Check rollback and success paths separately. |
+| laravel-architecture | Share checkout behavior between Artisan and HTTP. | Add one validation rule. | Show both entry points retain their contracts and share the same business invariant. |
+| laravel-code-review | Review this Laravel PR for framework-specific regressions. | Implement the approved changes. | Support each finding with a changed line, triggering input, consequence and focused test. Leave files untouched. |
+| laravel-livewire | Fix Livewire invoice editing after a rerender. | Change a static Blade footer. | Test a valid action, invalid data and unauthorized record selection after a state update. |
+| laravel-inertia | Refresh just the Inertia search results after filtering. | Add an unrelated Vue widget. | Verify initial and partial responses, back navigation and validation errors without exposing private props. |
+| laravel-filament | Add a scoped bulk archive action in Filament. | Create an Artisan archive command. | Verify panel admission, resource visibility and per-record authorization for individual and bulk mutations. |
+| laravel-blade | Extract an accessible Blade form field with error display. | Fix Livewire hydration. | Render two instances with distinct IDs and verify escaping, labels, old input and error association. |
+| laravel-sanctum | Fix Sanctum authentication for a first-party SPA. | Update a model policy unrelated to login. | Verify authenticated, anonymous and expired or revoked sessions or tokens through the actual guard. |
+| laravel-horizon | Reduce Horizon queue wait for critical mail. | Implement an idempotent email job. | Compare queue wait and throughput under the same load and verify dashboard access restrictions. |
+| laravel-octane | Fix locale leaking across Octane requests. | Change a translation string. | Run alternating users through one worker and verify isolated state and bounded memory. |
+| laravel-multitenancy | Keep queued exports isolated between Laravel tenants. | Change an avatar within one account. | Run tenant A, tenant B and an unscoped job in sequence. Check that missing context fails safely. |
+| laravel-spatie | Align these controllers with our adopted Spatie style. | Fix a Spatie permission lookup bug. | Run configured style checks on changed files and confirm public signatures and behavior remain compatible. |
+| laravel-deployment | Plan a Laravel release with schema and worker changes. | Run a production deployment now. | Identify the rollback boundary, worker replacement order, health checks and explicit stop conditions. |
 
 ## Reproducible regression trial
 

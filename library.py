@@ -34,6 +34,9 @@ def catalog(root=ROOT):
                 and any(s.startswith('1. ') for s in lines[4:]), f'Invalid skill {name}')
         desc = json.loads(lines[2][13:])
         require(0 < len(desc.strip()) <= 1024, f'Invalid description for {name}')
+        for ref in re.findall(r'\]\((references/[^)]+)\)', '\n'.join(lines)):
+            require('..' not in Path(ref).parts and (path / ref).is_file(),
+                    f'Missing or unsafe reference {ref} in {name}')
         skills[name] = desc
     profiles = json.loads((root / 'profiles.json').read_text(encoding='utf8'))
     require(isinstance(profiles, dict) and profiles and skills, 'Empty catalog')
@@ -63,17 +66,29 @@ def snapshot(folder):
     return files
 
 
-def install(target, names, apply=False):
+def install(target, names, apply=False, destination="codex"):
     skills, _ = catalog()
     require(names and set(names) <= skills.keys(), 'Select known skills or profiles')
     require(target.is_dir(), 'Choose an existing project directory')
+    require(destination in ('codex', 'boost'), 'Unknown destination')
+    folder = '.ai' if destination == 'boost' else '.agents'
     base = target.resolve()
-    for part in ('.agents', 'skills'):
+    for part in (folder, 'skills'):
         base /= part
         require(not base.is_symlink() and (not base.exists() or base.is_dir()), f'Invalid {base}')
+    other = target.resolve() / ('.agents' if folder == '.ai' else '.ai') / 'skills'
     pending = []
     for name in sorted(set(names)):
         src, dest = ROOT / 'skills' / name, base / name
+        alternate = other / name
+        if other.parent.is_symlink() or other.is_symlink() or alternate.is_symlink():
+            raise ValueError(f'Cannot verify symlink at {alternate}')
+        if alternate.exists():
+            require(alternate.is_dir() and snapshot(alternate) == snapshot(src),
+                    f'Conflicting skill in other target at {alternate}')
+            if destination == 'codex' and not dest.exists() and not dest.is_symlink():
+                print('Managed by Boost', alternate, 'Run php artisan boost:update')
+                continue
         require(not dest.is_symlink(), f'Symlink at {dest}')
         if dest.exists():
             require(dest.is_dir() and snapshot(dest) == snapshot(src), f'Conflict at {dest}')
@@ -100,6 +115,7 @@ def main():
     add.add_argument('project', type=Path)
     add.add_argument('--profile', action='append', default=[])
     add.add_argument('--skill', action='append', default=[])
+    add.add_argument('--target', choices=['codex', 'boost'], default='codex')
     add.add_argument('--apply', action='store_true')
     args = parser.parse_args()
     try:
@@ -116,7 +132,9 @@ def main():
             for key in args.profile:
                 require(key in profiles, f'Unknown profile {key}')
                 names.extend(profiles[key]['skills'])
-            install(args.project, names, args.apply)
+            install(args.project, names, args.apply, args.target)
+            if args.target == 'boost' and args.apply:
+                print('Review the sources, then run php artisan boost:update in the application.')
     except (OSError, ValueError, TypeError, KeyError) as error:
         parser.error(str(error))
 

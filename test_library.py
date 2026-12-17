@@ -37,7 +37,45 @@ class Checks(unittest.TestCase):
             self.assertEqual(actual, set(entry['skills']))
             self.assertEqual((dest/'AGENTS.md').read_text(), 'keep')
             seen.update(actual)
-        self.assertEqual(seen, set(skills))
+        for name in set(skills) - seen:
+            lib.install(self.root, [name], True)
+            self.assertEqual(lib.snapshot(self.base/name), lib.snapshot(lib.ROOT/'skills'/name))
+
+    def test_boost_cli(self):
+        args = [sys.executable, lib.ROOT/'library.py', 'install', self.root,
+                '--target', 'boost', '--profile', 'laravel-full']
+        subprocess.run(args, check=True, capture_output=True)
+        base = self.root/'.ai/skills'
+        self.assertFalse(base.exists())
+        for _ in range(2):
+            subprocess.run(args + ['--apply'], check=True, capture_output=True)
+        self.assertEqual(len(list(base.iterdir())), 10)
+        self.assertTrue((base/'laravel-eloquent/references/relationships.md').is_file())
+        self.assertFalse(self.base.exists())
+        self.assertFalse((self.root/'AGENTS.md').exists())
+
+    def test_cross_target_conflict(self):
+        lib.install(self.root, ['laravel-testing'], True)
+        (self.base/'laravel-testing/SKILL.md').write_text('custom')
+        with self.assertRaises(ValueError):
+            lib.install(self.root, ['laravel-api','laravel-testing'], True, 'boost')
+        self.assertFalse((self.root/'.ai').exists())
+
+    def test_boost_links(self):
+        (self.root/'.ai').symlink_to(self.root, target_is_directory=True)
+        with self.assertRaises(ValueError):
+            lib.install(self.root, ['laravel-api'], True, 'boost')
+
+    def test_laravel_profile_scope(self):
+        skills, profiles = lib.catalog()
+        core = set(profiles['laravel-full']['skills'])
+        self.assertEqual(len(core), 10)
+        self.assertEqual(sum(name.startswith('laravel-') for name in skills), 20)
+        for key, entry in profiles.items():
+            if key.startswith('laravel'):
+                self.assertLessEqual(set(entry['skills']), core)
+                self.assertEqual(entry['template'], 'laravel')
+
 
     def test_repeat(self):
         lib.install(self.root, ['diff-review']*2, True)
