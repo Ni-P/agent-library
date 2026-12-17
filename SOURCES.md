@@ -9,3 +9,12 @@ The Laravel templates, procedures, examples and evaluation fixture were written 
 - Composer retrieves Illuminate Database for the isolated regression checks. Dependency licenses remain with their respective projects.
 
 The upstream licenses apply to their own materials. This document does not grant a license for this repository. Before redistributing upstream files, review their exact revision and preserve required notices.
+
+# Node.js sources and licensing
+
+The Node.js application template, workflows, examples and regression checks are original material. Upstream skills are reading references. No third-party skill or dependency bundle is included.
+
+- The [Node.js release schedule](https://github.com/nodejs/Release/blob/main/schedule.json) informs the test matrix. The [runtime documentation](https://nodejs.org/api/) covers streams, cancellation, package resolution and workers. Check the deployed minor before using version-sensitive features.
+- [Node.js contributor instructions](https://github.com/nodejs/node/blob/main/AGENTS.md) address the runtime repository. This collection targets application developers.
+- [Matteo Collina’s collection](https://github.com/mcollina/skills) informed the separation of runtime and Fastify concerns. [Official NestJS skills](https://github.com/nestjs/agent-skills) provide deeper framework-specific recipes.
+- Each extension links to its relevant framework, driver or tool documentation. Check the upstream license and preserve notices before copying upstream material. This attribution does not change repository licensing.

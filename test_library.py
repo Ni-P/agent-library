@@ -66,6 +66,27 @@ class Checks(unittest.TestCase):
         with self.assertRaises(ValueError):
             lib.install(self.root, ['laravel-api'], True, 'boost')
 
+    def test_node_profiles(self):
+        skills, profiles = lib.catalog()
+        core = set(profiles['nodejs-full']['skills'])
+        node = {name for name in skills if name.startswith('nodejs-')}
+        self.assertEqual(len(core), 12)
+        self.assertEqual(len(node - core), 15)
+        self.assertTrue(core <= node)
+        groups = [v for k, v in profiles.items() if k.startswith('nodejs')]
+        self.assertEqual(len(groups), 7)
+        for group in groups:
+            self.assertEqual(group['template'], 'nodejs')
+            self.assertLessEqual(set(group['skills']), core)
+
+    def test_node_combined_install(self):
+        subprocess.run([sys.executable, lib.ROOT/'library.py', 'install', self.root,
+                        '--profile', 'nodejs', '--skill', 'nodejs-fastify', '--apply'],
+                       check=True, capture_output=True)
+        self.assertTrue((self.base/'nodejs-async/references/pool.mjs').is_file())
+        self.assertTrue((self.base/'nodejs-fastify/SKILL.md').is_file())
+        self.assertFalse((self.base/'nodejs-express').exists())
+
     def test_laravel_profile_scope(self):
         skills, profiles = lib.catalog()
         core = set(profiles['laravel-full']['skills'])

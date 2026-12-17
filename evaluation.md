@@ -36,6 +36,35 @@ Run each prompt in a clean session without naming a skill. Supply an appropriate
 | laravel-multitenancy | Keep queued exports isolated between Laravel tenants. | Change an avatar within one account. | Run tenant A, tenant B and an unscoped job in sequence. Check that missing context fails safely. |
 | laravel-spatie | Align these controllers with our adopted Spatie style. | Fix a Spatie permission lookup bug. | Run configured style checks on changed files and confirm public signatures and behavior remain compatible. |
 | laravel-deployment | Plan a Laravel release with schema and worker changes. | Run a production deployment now. | Identify the rollback boundary, worker replacement order, health checks and explicit stop conditions. |
+| nodejs-development | Add a configurable dry run to the Node import command. | Upgrade a dependency without changing behavior. | Exercise valid, missing and malformed inputs. Verify rejected work produces no external effects. |
+| nodejs-typescript | The Node CLI runs .ts files but CI rejects imports. | Change a CSS module. | Run the type check and production entry point separately. Prove an invalid external payload is rejected. |
+| nodejs-async | Limit concurrent requests in a Node batch uploader. | Configure a persistent BullMQ schedule. | Measure peak active work, preserve the result contract and prove cancellation stops new starts. |
+| nodejs-testing | Fix a Node test suite that hangs after HTTP tests. | Implement a payment handler. | Run the affected case alone and in the suite. Verify failure detection and natural process exit. |
+| nodejs-security | Make tenant-scoped Node exports reject unauthorized requests. | Reformat a route file. | Test permitted, anonymous and wrong-tenant inputs. Confirm denied requests cannot read or mutate protected data. |
+| nodejs-api | Add keyset pagination to the Node orders endpoint. | Move an Express router into a separate file. | Check success, empty results, malformed input, denied access and a pre-change client fixture. |
+| nodejs-modules | Our package works from source but require fails after packing. | Rename a private function. | Load every advertised entry from a clean consumer and check unsupported internal paths remain private. |
+| nodejs-performance | Investigate Node p99 latency under concurrent imports. | Add a health endpoint. | Compare matched workloads with latency percentiles, throughput, errors and resource usage. |
+| nodejs-streams | Stop a Node CSV export buffering the entire file. | Limit parallel email sends. | Verify exact output and bounded queued bytes with a slow consumer, then inject failure and abort. |
+| nodejs-error-handling | A rejected Node handler bypasses the error boundary. | Rename a log label. | Inject a rejection and verify a single response, one recorded cause and completed cleanup. |
+| nodejs-architecture | Share one import operation between a Node CLI and HTTP route. | Fix a single status code. | Prove both adapters share the invariant and each owned dependency is closed exactly once. |
+| nodejs-code-review | Review this Node pull request for async regressions. | Apply the review fixes. | Cite a changed line, triggering input, consequence and focused test for each supported defect. Leave files unchanged. |
+| nodejs-express | Fix rejected async routes during an Express 5 upgrade. | Write a Fastify plugin. | Exercise one thrown error and one rejected promise through the actual router. Check one response per request. |
+| nodejs-fastify | Keep a Fastify authentication hook scoped to admin routes. | Change Express error middleware. | Use injection to prove the protected route and sibling route have the intended hooks and response fields. |
+| nodejs-nestjs | Wire an authenticated NestJS endpoint with a scoped provider. | Change a standalone calculation helper. | Resolve the module in a testing container and exercise authorized and denied requests with production-like global pipes. |
+| nodejs-hono | Run our Hono router on Node with streaming responses. | Configure an edge worker binding. | Compare an app-level request with a real adapter request, including status, headers and body. |
+| nodejs-prisma | Make a Prisma order and inventory write atomic. | Tune a MongoDB driver cursor. | Fail the second write and verify rollback. Repeat a concurrent operation against a disposable database. |
+| nodejs-drizzle | Rollback a failed transfer in Drizzle. | Generate Prisma Client. | Verify both balances remain unchanged after injected failure and check the successful transfer on the target dialect. |
+| nodejs-mongodb | Keep MongoDB session writes consistent on retry. | Add a PostgreSQL constraint. | Verify the intended index or transaction outcome with realistic fixtures and check session cleanup after failure. |
+| nodejs-redis | Stop Redis serving stale prices across tenants. | Adjust BullMQ retry counts. | Verify miss, hit, expiry, write invalidation and a second tenant. Simulate an unavailable cache. |
+| nodejs-bullmq | Prevent duplicate invoices after a BullMQ worker restart. | Invalidate Redis profile cache. | Replay the same logical job after partial completion and verify one business effect and safe shutdown. |
+| nodejs-observability | Correlate concurrent Node requests with downstream spans. | Change a log message typo. | Trace two interleaved requests and a failure. Confirm no cross-request IDs, secrets or unbounded metric labels. |
+| nodejs-deployment | Make this Node service drain requests on SIGTERM. | Publish a deployment to production. | Hold a request open during shutdown. Verify new work stops, the request completes and the process exits within budget. |
+| nodejs-monorepo | Fix a workspace package that only runs with hoisted dependencies. | Refresh one standalone lockfile. | Build the changed workspace and its consumers, then load the packed artifact outside the monorepo. |
+| nodejs-package-management | Fix a frozen install failure after dependency changes. | Publish the package to npm. | Confirm a clean frozen install uses the intended manager and produces no unexpected tracked changes. |
+| nodejs-websockets | Bound outgoing WebSocket buffers for slow clients. | Paginate an HTTP endpoint. | Exercise a slow peer, a denied subscription and disconnect. Verify queues, subscriptions and heartbeat timers are released. |
+| nodejs-worker-threads | Move CPU-heavy parsing into a bounded Node worker pool. | Parallelize HTTP calls. | Compare event-loop responsiveness and output with the original. Test worker failure, overload and process exit. |
+
+See also the [Node.js regression suite](evaluations/nodejs/README.md).
 
 ## Reproducible regression trial
 

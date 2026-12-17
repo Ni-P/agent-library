@@ -101,5 +101,74 @@
       "laravel-architecture",
       "laravel-code-review"
     ]
+  },
+  "nodejs": {
+    "template": "nodejs",
+    "skills": [
+      "nodejs-development",
+      "nodejs-async",
+      "nodejs-testing",
+      "nodejs-security"
+    ]
+  },
+  "nodejs-ts": {
+    "template": "nodejs",
+    "skills": [
+      "nodejs-development",
+      "nodejs-typescript",
+      "nodejs-modules",
+      "nodejs-testing"
+    ]
+  },
+  "nodejs-api": {
+    "template": "nodejs",
+    "skills": [
+      "nodejs-api",
+      "nodejs-security",
+      "nodejs-error-handling",
+      "nodejs-testing"
+    ]
+  },
+  "nodejs-performance": {
+    "template": "nodejs",
+    "skills": [
+      "nodejs-performance",
+      "nodejs-streams",
+      "nodejs-async"
+    ]
+  },
+  "nodejs-backend": {
+    "template": "nodejs",
+    "skills": [
+      "nodejs-architecture",
+      "nodejs-async",
+      "nodejs-api",
+      "nodejs-error-handling"
+    ]
+  },
+  "nodejs-review": {
+    "template": "nodejs",
+    "skills": [
+      "nodejs-code-review",
+      "nodejs-security",
+      "nodejs-performance"
+    ]
+  },
+  "nodejs-full": {
+    "template": "nodejs",
+    "skills": [
+      "nodejs-development",
+      "nodejs-typescript",
+      "nodejs-async",
+      "nodejs-testing",
+      "nodejs-security",
+      "nodejs-api",
+      "nodejs-modules",
+      "nodejs-performance",
+      "nodejs-streams",
+      "nodejs-error-handling",
+      "nodejs-architecture",
+      "nodejs-code-review"
+    ]
   }
 }
