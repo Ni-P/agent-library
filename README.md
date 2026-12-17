@@ -1,6 +1,6 @@
-# Agent library · 0.4.0
+# Agent library · 0.5.0
 
-A collection of 105 independent skills and eight editable project instruction templates. The installer uses Python 3.10+ and the standard library. Run commands from this directory. Keep the library outside the project you are configuring.
+A collection of 167 independent skills and 14 editable project instruction templates. The installer uses Python 3.10+ and the standard library. Run commands from this directory. Keep the library outside the project you are configuring.
 
 ## First install
 
@@ -60,10 +60,135 @@ To select just one skill, use `python3 library.py install ../my-project --skill 
 | laravel-vue | laravel-development, laravel-inertia, vue-inertia, vue-components, vue-forms | [Laravel](templates/laravel/AGENTS.md) |
 | nuxt-nodejs | nuxt-server, nuxt-nitro, nodejs-async, nodejs-deployment | [Nuxt](templates/nuxt/AGENTS.md) |
 | nuxt-cloudflare | nuxt-deployment, nuxt-nitro, nuxt-cloudflare | [Nuxt](templates/nuxt/AGENTS.md) |
+| go | go-development, go-error-handling, go-context, go-testing | [go](templates/go/AGENTS.md) |
+| go-web | go-web, go-html-templates, go-auth, go-web-testing | [go-web](templates/go-web/AGENTS.md) |
+| go-api | go-web, go-rest-api, go-auth, go-database, go-web-testing | [go-web](templates/go-web/AGENTS.md) |
+| go-fullstack | go-web, go-html-templates, go-templ, go-htmx, go-web-testing | [go-web](templates/go-web/AGENTS.md) |
+| go-database | go-database, go-context, go-testing | [go](templates/go/AGENTS.md) |
+| go-performance | go-performance, go-concurrency, go-context | [go](templates/go/AGENTS.md) |
+| go-review | go-code-review, go-security, go-concurrency | [go](templates/go/AGENTS.md) |
+| go-full | All twelve core Go skills | [go](templates/go/AGENTS.md) |
+| go-desktop | go-desktop, go-desktop-ui, go-desktop-state, go-desktop-testing | [go-desktop](templates/go-desktop/AGENTS.md) |
+| go-wails | go-desktop, go-wails, go-desktop-testing | [go-desktop](templates/go-desktop/AGENTS.md) |
+| go-wails-vue | go-desktop, go-wails, vue-components, vue-composables, vue-testing | [go-desktop](templates/go-desktop/AGENTS.md) |
+| go-fyne | go-desktop, go-fyne, go-desktop-ui, go-desktop-testing | [go-desktop](templates/go-desktop/AGENTS.md) |
+| go-linux | go-linux, go-linux-filesystem, go-linux-desktop, go-linux-packaging | [go-linux](templates/go-linux/AGENTS.md) |
+| go-windows | go-windows, go-windows-filesystem, go-windows-desktop, go-windows-packaging | [go-windows](templates/go-windows/AGENTS.md) |
+| go-cross-platform | go-cross-platform, go-cross-compilation, go-config, go-filesystem | [go](templates/go/AGENTS.md) |
+| go-cli | go-cli, go-config, go-error-handling, go-testing | [go-cli](templates/go-cli/AGENTS.md) |
+| go-tui | go-cli, go-tui, go-context | [go-cli](templates/go-cli/AGENTS.md) |
+| go-services | go-background-services, go-concurrency, go-context, go-observability | [go](templates/go/AGENTS.md) |
+| go-linux-service | go-linux, go-systemd, go-background-services, go-linux-filesystem | [go-linux](templates/go-linux/AGENTS.md) |
+| go-windows-service | go-windows, go-windows-service, go-background-services, go-windows-ipc | [go-windows](templates/go-windows/AGENTS.md) |
+| go-release | go-releases, go-cross-compilation, go-cross-platform | [go](templates/go/AGENTS.md) |
+| go-vue | go-rest-api, go-auth, vue-development, vue-components, vue-testing | [go-web](templates/go-web/AGENTS.md) |
+| go-nuxt | go-rest-api, go-auth, nuxt-data-fetching, nuxt-ssr, nuxt-testing | [go-web](templates/go-web/AGENTS.md) |
+| go-postgres | go-database, go-pgx, postgres-migration | [go-web](templates/go-web/AGENTS.md) |
+| go-docker | go-web, go-docker, go-background-services | [go-web](templates/go-web/AGENTS.md) |
 
 Profiles select general workflows relevant to each stack. Templates carry the local technology details. Merge useful lines into your project's AGENTS.md after replacing bracketed values with verified paths and commands. The installer leaves all AGENTS.md files untouched.
 
 Open a fresh session in the project and try a [selection test](evaluation.md). To explicitly invoke one skill in Codex, try “Use $diff-review to review this patch for regressions.” For updates, compare the installed directory against the new release and merge any changes in version control. To uninstall, remove only the installed folders you selected after checking for local edits.
+
+## Go on Linux and Windows
+
+Start with the [Go working agreement](templates/go/AGENTS.md). Merge the relevant [web](templates/go-web/AGENTS.md), [desktop](templates/go-desktop/AGENTS.md), [CLI](templates/go-cli/AGENTS.md), [Linux](templates/go-linux/AGENTS.md) or [Windows](templates/go-windows/AGENTS.md) guidance where it applies. Match commands to the target project. The installer leaves existing AGENTS.md files alone.
+
+Preview one selection from the library directory. Append --apply to install it.
+
+```sh
+python3 library.py install ../app --profile go-web --skill go-chi
+python3 library.py install ../app --profile go-wails-vue --profile go-cross-platform
+python3 library.py install ../app --profile go-fyne --profile go-linux --profile go-windows
+python3 library.py install ../app --profile go-linux-service --profile go-windows-service
+```
+
+The go-full profile installs the twelve shared skills. Choose a framework or database skill individually for the stack you use. Profiles copy instructions and reference files only. They install no compilers, runtime dependencies, system services or signing tools.
+
+See the [native test matrix and desktop checks](evaluations/go/README.md) and [sources](SOURCES.md).
+
+### Shared Go skills
+
+- [go-development](skills/go-development/SKILL.md) · Implement an idiomatic Go feature
+- [go-architecture](skills/go-architecture/SKILL.md) · Share Go logic across applications
+- [go-interfaces](skills/go-interfaces/SKILL.md) · Design small Go interfaces
+- [go-error-handling](skills/go-error-handling/SKILL.md) · Preserve Go error chains
+- [go-concurrency](skills/go-concurrency/SKILL.md) · Coordinate goroutines and channels
+- [go-context](skills/go-context/SKILL.md) · Propagate Go cancellation and deadlines
+- [go-testing](skills/go-testing/SKILL.md) · Write deterministic Go tests
+- [go-performance](skills/go-performance/SKILL.md) · Profile Go allocations and CPU
+- [go-security](skills/go-security/SKILL.md) · Protect Go application boundaries
+- [go-modules](skills/go-modules/SKILL.md) · Maintain Go modules and workspaces
+- [go-code-review](skills/go-code-review/SKILL.md) · Review a Go patch without editing
+- [go-fuzzing](skills/go-fuzzing/SKILL.md) · Exercise a local Go parser with fuzz tests
+
+### Web applications
+
+- [go-web](skills/go-web/SKILL.md) · Build a net/http application
+- [go-rest-api](skills/go-rest-api/SKILL.md) · Maintain Go JSON API contracts
+- [go-html-templates](skills/go-html-templates/SKILL.md) · Render contextual HTML safely in Go
+- [go-auth](skills/go-auth/SKILL.md) · Enforce Go session and object authorization
+- [go-database](skills/go-database/SKILL.md) · Manage database/sql queries and transactions
+- [go-websockets](skills/go-websockets/SKILL.md) · Manage Go WebSocket connections
+- [go-grpc](skills/go-grpc/SKILL.md) · Evolve Go gRPC contracts
+- [go-observability](skills/go-observability/SKILL.md) · Instrument Go requests and jobs
+- [go-web-performance](skills/go-web-performance/SKILL.md) · Measure Go HTTP bottlenecks
+- [go-web-testing](skills/go-web-testing/SKILL.md) · Test Go handlers and middleware
+
+### Web and data integrations
+
+- [go-chi](skills/go-chi/SKILL.md) · Compose chi middleware and routes
+- [go-gin](skills/go-gin/SKILL.md) · Implement Gin request flows
+- [go-echo](skills/go-echo/SKILL.md) · Test Echo handlers and error mapping
+- [go-fiber](skills/go-fiber/SKILL.md) · Maintain Fiber request lifetimes
+- [go-templ](skills/go-templ/SKILL.md) · Build typed HTML with templ
+- [go-htmx](skills/go-htmx/SKILL.md) · Serve HTMX fragments from Go
+- [go-sqlc](skills/go-sqlc/SKILL.md) · Change generated sqlc queries
+- [go-gorm](skills/go-gorm/SKILL.md) · Review GORM persistence semantics
+- [go-pgx](skills/go-pgx/SKILL.md) · Manage PostgreSQL access with pgx
+- [go-redis](skills/go-redis/SKILL.md) · Maintain Redis integration in Go
+
+### Desktop applications
+
+- [go-desktop](skills/go-desktop/SKILL.md) · Coordinate a Go desktop lifecycle
+- [go-wails](skills/go-wails/SKILL.md) · Maintain Wails services and bindings
+- [go-fyne](skills/go-fyne/SKILL.md) · Build responsive Fyne interfaces
+- [go-desktop-ui](skills/go-desktop-ui/SKILL.md) · Verify Go desktop usability
+- [go-desktop-state](skills/go-desktop-state/SKILL.md) · Persist Go application preferences
+- [go-filesystem](skills/go-filesystem/SKILL.md) · Implement portable Go file operations
+- [go-config](skills/go-config/SKILL.md) · Load Go configuration predictably
+- [go-sqlite](skills/go-sqlite/SKILL.md) · Operate an embedded Go SQLite store
+- [go-desktop-updates](skills/go-desktop-updates/SKILL.md) · Plan verified desktop updates
+- [go-desktop-testing](skills/go-desktop-testing/SKILL.md) · Test Go desktop workflows
+
+### Linux
+
+- [go-linux](skills/go-linux/SKILL.md) · Integrate Go applications with Linux
+- [go-systemd](skills/go-systemd/SKILL.md) · Coordinate systemd service readiness
+- [go-linux-filesystem](skills/go-linux-filesystem/SKILL.md) · Place Linux user and runtime files
+- [go-linux-packaging](skills/go-linux-packaging/SKILL.md) · Package Linux desktop releases
+- [go-linux-ipc](skills/go-linux-ipc/SKILL.md) · Design local Linux application IPC
+- [go-linux-desktop](skills/go-linux-desktop/SKILL.md) · Integrate with the Linux desktop
+
+### Windows
+
+- [go-windows](skills/go-windows/SKILL.md) · Integrate Go applications with Windows
+- [go-windows-service](skills/go-windows-service/SKILL.md) · Handle Windows service controls
+- [go-windows-filesystem](skills/go-windows-filesystem/SKILL.md) · Handle Windows paths and sharing
+- [go-windows-packaging](skills/go-windows-packaging/SKILL.md) · Plan MSI or MSIX distribution
+- [go-windows-desktop](skills/go-windows-desktop/SKILL.md) · Verify Windows desktop integration
+- [go-windows-ipc](skills/go-windows-ipc/SKILL.md) · Scope Windows named pipe access
+
+### Commands and delivery
+
+- [go-cli](skills/go-cli/SKILL.md) · Design a scriptable Go command
+- [go-cobra](skills/go-cobra/SKILL.md) · Extend Cobra command trees
+- [go-tui](skills/go-tui/SKILL.md) · Build a Bubble Tea terminal interface
+- [go-background-services](skills/go-background-services/SKILL.md) · Supervise long-running Go work
+- [go-cross-platform](skills/go-cross-platform/SKILL.md) · Separate portable Go logic from OS adapters
+- [go-cross-compilation](skills/go-cross-compilation/SKILL.md) · Build Go artifacts for another target
+- [go-releases](skills/go-releases/SKILL.md) · Verify Go release artifacts
+- [go-docker](skills/go-docker/SKILL.md) · Package a Go service in a container
 
 ## Vue 3.5 and Nuxt 4
 

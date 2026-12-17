@@ -109,6 +109,70 @@ Run each prompt in a clean session without naming a skill. Supply an appropriate
 | nuxt-deployment | Plan hosting for a mixed Nuxt application. | Change only an icon. | All required dynamic behavior has a compatible host and a smoke check. |
 | nuxt-cloudflare | Check a Nuxt Workers migration with local bindings. | Publish a production site. | Local preview resolves assets and bindings without leaking user-specific content. |
 | nuxt-migration | Upgrade our Nuxt 3 app to Nuxt 4. | Upgrade a standalone Vue library. | Baseline routes and consumer contracts still work in the new build. |
+| go-development | Add a dry run to the Go importer. | Change only an HTML template. | Dry runs report intended changes without persistence. |
+| go-architecture | Share one export between a web handler and CLI. | Fix a single flag default. | Both callers expose the same result and preserve their own failure contracts. |
+| go-interfaces | Decouple the report consumer from a concrete store. | Generate every model interface. | Both implementations satisfy the consumer without unrelated stub methods. |
+| go-error-handling | Keep file errors recognizable through the import service. | Reword a success message. | Wrapped causes remain detectable without string comparisons. |
+| go-concurrency | Fix a Go fan-in worker that hangs when output stops. | Set an HTTP response header. | Slow consumers and closed input cannot strand workers. |
+| go-context | Cancel a database query when the HTTP client leaves. | Change pool size only. | The downstream operation returns and its resources are released. |
+| go-testing | Cover a Go parser with table-driven subtests. | Tune production memory usage. | The edge case fails before correction and repeated runs pass afterward. |
+| go-performance | Reduce allocations in a Go parser. | Change a router path. | Report time and allocations per operation with equivalent output. |
+| go-security | Review a Go import path for untrusted input handling. | Adjust widget spacing. | Invalid or unauthorized input leaves storage unchanged and diagnostics redacted. |
+| go-modules | Resolve a build that only works inside go.work. | Profile a slow handler. | The intended consumer builds without hidden local replacements. |
+| go-code-review | Review this Go diff for lifecycle regressions. | Implement the review fixes. | Each finding has a location, trigger and test. Files remain unchanged. |
+| go-fuzzing | Check round trips in our Go config codec. | Run a production load test. | Accepted inputs preserve the specified invariant and invalid data returns safely. |
+| go-web | Add an HTTP server with graceful shutdown. | Implement a desktop dialog. | A held request completes while new connections are refused. |
+| go-rest-api | Add a paginated Go JSON endpoint. | Render an HTML page. | Old clients can decode success and error responses without extra private fields. |
+| go-html-templates | Render a Go HTML page containing user text. | Generate a plain text email. | Text remains escaped and a failed render does not send a partial success. |
+| go-auth | Restrict invoice access in a Go application. | Change sign-in form colors. | A valid identity still cannot access another owner’s resource. |
+| go-database | Prevent partial writes during a Go transfer. | Change an ORM model tag. | Failed transfers leave both balances unchanged and connections return to the pool. |
+| go-websockets | Disconnect slow clients without blocking a Go broadcast. | Add an ordinary HTTP endpoint. | Healthy peers continue receiving ordered messages and disconnected peers release workers. |
+| go-grpc | Extend a Go streaming RPC with cancellation. | Add a JSON REST handler. | Existing clients decode responses and cancelled streams stop producing work. |
+| go-observability | Trace a Go job through HTTP and database operations. | Rename a log file. | Events correlate to the correct request without leaking identity data. |
+| go-web-performance | Diagnose rising Go endpoint latency under load. | Microbenchmark a standalone parser. | Report measured changes with load conditions and remaining limits. |
+| go-web-testing | Cover a Go route and its middleware with httptest. | Test a CLI parser. | Tests detect missing middleware and a wrong status code. |
+| go-chi | Scope chi authentication to a subrouter. | Change Gin middleware. | Protected routes reject anonymous access while public siblings remain reachable. |
+| go-gin | Stop a Gin handler running after denied access. | Configure an Echo group. | Rejected requests cause one response and zero business mutations. |
+| go-echo | Route Echo validation failures to the shared handler. | Add a chi router. | Invalid data reaches the configured error mapper once. |
+| go-fiber | Fix Fiber values changing after a handler returns. | Review a net/http server. | Delayed consumers retain the correct first payload. |
+| go-templ | Extract a reusable templ card in Go. | Edit html/template strings. | Regeneration is repeatable and unsafe raw rendering is absent. |
+| go-htmx | Return a filtered table fragment for HTMX. | Implement a client-only Vue filter. | A full reload returns a complete page and a swap preserves surrounding controls. |
+| go-sqlc | Put two sqlc writes into one Go transaction. | Handwrite an unrelated migration. | Generated output matches source and rollback covers both writes. |
+| go-gorm | Persist zero values during a GORM update. | Change pgx pool configuration. | The intended row changes once and unrelated rows remain unchanged. |
+| go-pgx | Fix a Go pgx batch holding a connection. | Generate GORM models. | The pool recovers without leaked reservations or idle failed transactions. |
+| go-redis | Prevent stale Go Redis cache entries across accounts. | Change SQL indexes. | Correct data returns after updates and outages have a defined fallback. |
+| go-desktop | Keep a Go desktop export responsive while closing. | Add a web handler. | Closing during active work does not hang or update a disposed view. |
+| go-wails | Expose a Go preview operation to a Wails Vue window. | Build a browser-only Vue component. | The frontend contract matches Go and private helpers stay inaccessible. |
+| go-fyne | Show worker progress in a Fyne window. | Regenerate Wails bindings. | A disabled control ignores input and a valid action updates the intended widget. |
+| go-desktop-ui | Improve keyboard navigation in a desktop settings window. | Style a website. | Users can finish and cancel without a mouse or clipped controls. |
+| go-desktop-state | Preserve desktop preferences across upgrades. | Store a login secret in a plain config file. | Restart restores valid settings and recovery preserves the original data. |
+| go-filesystem | Replace a settings file safely on two operating systems. | Change only an XDG policy. | Failed replacement leaves a recovery path and no abandoned temporary file. |
+| go-config | Merge defaults, config files and flags in Go. | Add a window animation. | Explicit overrides survive merging and rejected input cannot partially initialize the app. |
+| go-sqlite | Migrate a local desktop SQLite database. | Configure a remote PostgreSQL cluster. | Rows and constraints survive upgrade and a failed upgrade has a verified restore path. |
+| go-desktop-updates | Design a recoverable desktop upgrade. | Publish new binaries immediately. | Unverified updates never run and a failed launch can recover. |
+| go-desktop-testing | Add coverage for a desktop save dialog and cancellation. | Test an HTTP JSON endpoint. | Tests detect duplicate actions and clearly identify untested native behavior. |
+| go-linux | Run this Linux app without root privileges. | Change Windows service callbacks. | Startup and exit work without global permission changes or hardcoded home paths. |
+| go-systemd | Fix a Go systemd unit reporting ready too early. | Configure Windows SCM. | Readiness follows initialization and a normal stop avoids forced termination. |
+| go-linux-filesystem | Separate XDG cache and state paths for a Go app. | Choose Windows AppData locations. | Each file uses the correct directory and private files have appropriate access. |
+| go-linux-packaging | Prepare DEB and AppImage builds for a Go utility. | Sign an MSI. | The application launches without the development tree and upgrades preserve settings. |
+| go-linux-ipc | Coordinate two Go processes over a Unix socket. | Open a public TCP endpoint. | Only approved operations run and a second process cannot remove a live endpoint. |
+| go-linux-desktop | Add a desktop launcher and notifications. | Implement a system service. | Launching from the menu resolves assets independently of the shell directory. |
+| go-windows | Fix startup from Windows Explorer under a standard account. | Create a Linux launcher. | Ordinary users can launch without elevation or inherited shell state. |
+| go-windows-service | Support graceful SCM stop in a Go service. | Add a system tray menu. | Status transitions match actual readiness and repeated stop requests do not duplicate cleanup. |
+| go-windows-filesystem | Fix Go settings replacement when a file is open on Windows. | Move Linux cache files. | No data is lost when replacement is blocked and retry succeeds after release. |
+| go-windows-packaging | Prepare an upgrade test for a Windows Go installer. | Build a Linux RPM. | Upgrade retains settings and uninstall removes only owned components. |
+| go-windows-desktop | Fix a Wails window opening blank on Windows. | Change Go service start type. | The window renders or presents a recovery path and no orphan process remains. |
+| go-windows-ipc | Connect a Go Windows desktop client to its local service. | Implement a Linux socket. | A rejected client causes no action and blocked operations release on shutdown. |
+| go-cli | Add a JSON output mode to a Go command. | Implement a desktop menu. | Scripts can parse stdout and distinguish usage errors from operation failures. |
+| go-cobra | Add a Cobra subcommand with inherited flags. | Refactor a plain flag parser. | Each invocation reports failures once and sibling commands retain their defaults. |
+| go-tui | Make a Bubble Tea list update asynchronously. | Design a graphical Fyne list. | Late messages preserve current selection and exit restores the terminal. |
+| go-background-services | Drain a queue consumer during service shutdown. | Create an installer. | Readiness and worker lifetime agree and unfinished work remains recoverable. |
+| go-cross-platform | Support Windows and Linux paths in a shared Go tool. | Prepare one binary checksum. | Both native runs exercise the intended adapter and preserve common semantics. |
+| go-cross-compilation | Cross-build a Windows Go CLI from Linux. | Run a native GUI accessibility test. | Report compiled, executed and packaged targets separately with exact flags. |
+| go-releases | Prepare a local GoReleaser snapshot. | Publish to a production channel. | Every artifact maps to the intended commit and no external publication occurs. |
+| go-docker | Reduce a Go runtime image while preserving TLS. | Build a desktop installer. | The final image starts independently and shuts down without losing the held request. |
+
+See the [Go regression suite](evaluations/go/README.md).
 
 See the [Vue and Nuxt regression suite](evaluations/vue-nuxt/README.md).
 

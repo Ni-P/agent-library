@@ -29,3 +29,14 @@ The Vue and Nuxt workflows, examples, templates and regression fixture are origi
 - [Cloudflare’s Nuxt deployment guidance](https://developers.cloudflare.com/workers/static-assets/migration-guides/vercel-to-workers/nuxt/) informs the Workers compatibility checks.
 
 No upstream skill bundle is redistributed. The npm lockfile records fixture dependencies. Their licenses remain with their respective projects.
+
+# Go sources and licensing
+
+The Go workflows, templates and fixtures are original. Each workflow links to a relevant upstream reference. The [Go review guide](https://go.dev/wiki/CodeReviewComments), [module layout guidance](https://go.dev/doc/modules/layout) and [race detector documentation](https://go.dev/doc/articles/race_detector) inform shared practices.
+
+- [Community Go skills](https://github.com/eduardo-sl/go-agent-skills) informed topic selection. No upstream skill bundle is included.
+- [Wails](https://github.com/wailsapp/wails) maintains separate v2 and v3 instructions. The binding test uses v3.1.0 in server mode.
+- [Fyne](https://docs.fyne.io/started/testing/) provides a test driver. The widget fixture uses v2.8.5.
+- [XDG](https://specifications.freedesktop.org/basedir-spec/latest/), [systemd](https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html) and [Windows service APIs](https://pkg.go.dev/golang.org/x/sys/windows/svc) inform platform-specific guidance.
+
+Desktop fixture dependencies are recorded in separate go.mod and go.sum files and retain upstream licensing. This collection does not redistribute their source trees.

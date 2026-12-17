@@ -331,5 +331,235 @@
       "nuxt-nitro",
       "nuxt-cloudflare"
     ]
+  },
+  "go": {
+    "template": "go",
+    "skills": [
+      "go-development",
+      "go-error-handling",
+      "go-context",
+      "go-testing"
+    ]
+  },
+  "go-web": {
+    "template": "go-web",
+    "skills": [
+      "go-web",
+      "go-html-templates",
+      "go-auth",
+      "go-web-testing"
+    ]
+  },
+  "go-api": {
+    "template": "go-web",
+    "skills": [
+      "go-web",
+      "go-rest-api",
+      "go-auth",
+      "go-database",
+      "go-web-testing"
+    ]
+  },
+  "go-fullstack": {
+    "template": "go-web",
+    "skills": [
+      "go-web",
+      "go-html-templates",
+      "go-templ",
+      "go-htmx",
+      "go-web-testing"
+    ]
+  },
+  "go-database": {
+    "template": "go",
+    "skills": [
+      "go-database",
+      "go-context",
+      "go-testing"
+    ]
+  },
+  "go-performance": {
+    "template": "go",
+    "skills": [
+      "go-performance",
+      "go-concurrency",
+      "go-context"
+    ]
+  },
+  "go-review": {
+    "template": "go",
+    "skills": [
+      "go-code-review",
+      "go-security",
+      "go-concurrency"
+    ]
+  },
+  "go-full": {
+    "template": "go",
+    "skills": [
+      "go-development",
+      "go-architecture",
+      "go-interfaces",
+      "go-error-handling",
+      "go-concurrency",
+      "go-context",
+      "go-testing",
+      "go-performance",
+      "go-security",
+      "go-modules",
+      "go-code-review",
+      "go-fuzzing"
+    ]
+  },
+  "go-desktop": {
+    "template": "go-desktop",
+    "skills": [
+      "go-desktop",
+      "go-desktop-ui",
+      "go-desktop-state",
+      "go-desktop-testing"
+    ]
+  },
+  "go-wails": {
+    "template": "go-desktop",
+    "skills": [
+      "go-desktop",
+      "go-wails",
+      "go-desktop-testing"
+    ]
+  },
+  "go-wails-vue": {
+    "template": "go-desktop",
+    "skills": [
+      "go-desktop",
+      "go-wails",
+      "vue-components",
+      "vue-composables",
+      "vue-testing"
+    ]
+  },
+  "go-fyne": {
+    "template": "go-desktop",
+    "skills": [
+      "go-desktop",
+      "go-fyne",
+      "go-desktop-ui",
+      "go-desktop-testing"
+    ]
+  },
+  "go-linux": {
+    "template": "go-linux",
+    "skills": [
+      "go-linux",
+      "go-linux-filesystem",
+      "go-linux-desktop",
+      "go-linux-packaging"
+    ]
+  },
+  "go-windows": {
+    "template": "go-windows",
+    "skills": [
+      "go-windows",
+      "go-windows-filesystem",
+      "go-windows-desktop",
+      "go-windows-packaging"
+    ]
+  },
+  "go-cross-platform": {
+    "template": "go",
+    "skills": [
+      "go-cross-platform",
+      "go-cross-compilation",
+      "go-config",
+      "go-filesystem"
+    ]
+  },
+  "go-cli": {
+    "template": "go-cli",
+    "skills": [
+      "go-cli",
+      "go-config",
+      "go-error-handling",
+      "go-testing"
+    ]
+  },
+  "go-tui": {
+    "template": "go-cli",
+    "skills": [
+      "go-cli",
+      "go-tui",
+      "go-context"
+    ]
+  },
+  "go-services": {
+    "template": "go",
+    "skills": [
+      "go-background-services",
+      "go-concurrency",
+      "go-context",
+      "go-observability"
+    ]
+  },
+  "go-linux-service": {
+    "template": "go-linux",
+    "skills": [
+      "go-linux",
+      "go-systemd",
+      "go-background-services",
+      "go-linux-filesystem"
+    ]
+  },
+  "go-windows-service": {
+    "template": "go-windows",
+    "skills": [
+      "go-windows",
+      "go-windows-service",
+      "go-background-services",
+      "go-windows-ipc"
+    ]
+  },
+  "go-release": {
+    "template": "go",
+    "skills": [
+      "go-releases",
+      "go-cross-compilation",
+      "go-cross-platform"
+    ]
+  },
+  "go-vue": {
+    "template": "go-web",
+    "skills": [
+      "go-rest-api",
+      "go-auth",
+      "vue-development",
+      "vue-components",
+      "vue-testing"
+    ]
+  },
+  "go-nuxt": {
+    "template": "go-web",
+    "skills": [
+      "go-rest-api",
+      "go-auth",
+      "nuxt-data-fetching",
+      "nuxt-ssr",
+      "nuxt-testing"
+    ]
+  },
+  "go-postgres": {
+    "template": "go-web",
+    "skills": [
+      "go-database",
+      "go-pgx",
+      "postgres-migration"
+    ]
+  },
+  "go-docker": {
+    "template": "go-web",
+    "skills": [
+      "go-web",
+      "go-docker",
+      "go-background-services"
+    ]
   }
 }

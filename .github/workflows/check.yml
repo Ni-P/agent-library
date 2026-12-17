@@ -57,3 +57,34 @@ jobs:
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npm run build
       - run: npm test
+  go:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest]
+        version: ['1.26.x', '1.27.x']
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: evaluations/go
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: ${{ matrix.version }}
+          cache-dependency-path: evaluations/go/desktop/*/go.sum
+      - run: go version
+      - run: go build ./...
+      - run: go vet ./...
+      - run: go test -v -race -count=1 -timeout 120s ./...
+      - name: Fyne virtual window
+        working-directory: evaluations/go/desktop/fyne
+        run: go test -mod=readonly -v ./...
+      - name: Wails bindings
+        working-directory: evaluations/go/desktop/wails
+        env:
+          CGO_ENABLED: '0'
+        run: go test -mod=readonly -v -tags server ./...

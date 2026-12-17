@@ -66,6 +66,39 @@ class Checks(unittest.TestCase):
         with self.assertRaises(ValueError):
             lib.install(self.root, ['laravel-api'], True, 'boost')
 
+    def test_go_catalog(self):
+        skills, profiles = lib.catalog()
+        names = {name for name in skills if name.startswith('go-')}
+        groups = [v for k, v in profiles.items() if k == 'go' or k.startswith('go-')]
+        self.assertEqual(len(names), 62)
+        self.assertEqual(len(groups), 25)
+        self.assertEqual({v['template'] for v in groups},
+                         {'go', 'go-web', 'go-desktop', 'go-linux', 'go-windows', 'go-cli'})
+        core = profiles['go-full']['skills']
+        self.assertEqual(len(core), 12)
+        self.assertTrue(set(core) <= names)
+        for group in groups:
+            self.assertTrue(names.intersection(group['skills']))
+
+    def test_go_combinations(self):
+        _, profiles = lib.catalog()
+        for name, required in {
+            'go-wails-vue': {'go-wails', 'vue-components'},
+            'go-linux-service': {'go-systemd', 'go-background-services'},
+            'go-windows-service': {'go-windows-service', 'go-background-services'},
+            'go-nuxt': {'go-rest-api', 'nuxt-data-fetching'},
+            'go-vue': {'go-rest-api', 'vue-development'},
+            'go-postgres': {'go-pgx', 'postgres-migration'},
+        }.items():
+            self.assertTrue(required <= set(profiles[name]['skills']))
+        subprocess.run([sys.executable, lib.ROOT/'library.py', 'install', self.root,
+                        '--profile', 'go-wails-vue', '--profile', 'go-cross-platform',
+                        '--apply'], check=True, capture_output=True)
+        for name, guide in [('go-wails', 'lifecycle'), ('go-cross-platform', 'targets')]:
+            self.assertTrue((self.base/name/'references'/(guide+'.md')).is_file())
+        self.assertTrue((self.base/'vue-components/SKILL.md').is_file())
+        self.assertFalse((self.base/'go-fyne').exists())
+
     def test_vue_nuxt_profiles(self):
         skills, profiles = lib.catalog()
         for prefix, total in [('vue', 22), ('nuxt', 24)]:
